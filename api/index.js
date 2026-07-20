@@ -1,0 +1,1 @@
+export default function handler(req, res) {\n  res.status(200).json({ message: 'Mixx TZ API is running' });\n}\n
