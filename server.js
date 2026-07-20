@@ -11,14 +11,15 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
-// Data file path
-const dataFile = path.join(__dirname, 'data', 'entries.json');
+// Data file path - Use /tmp for Vercel (ephemeral storage) or local data folder
+const dataDir = process.env.VERCEL ? '/tmp' : path.join(__dirname, 'data');
+const dataFile = path.join(dataDir, 'entries.json');
 
 // Ensure data directory exists
-if (!fs.existsSync(path.join(__dirname, 'data'))) {
-  fs.mkdirSync(path.join(__dirname, 'data'));
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
 }
 
 // Initialize entries file if it doesn't exist
@@ -38,7 +39,11 @@ function getEntries() {
 
 // Helper function to save entries
 function saveEntries(entries) {
-  fs.writeFileSync(dataFile, JSON.stringify(entries, null, 2));
+  try {
+    fs.writeFileSync(dataFile, JSON.stringify(entries, null, 2));
+  } catch (error) {
+    console.error('Error saving entries:', error);
+  }
 }
 
 // Routes
@@ -105,7 +110,7 @@ app.delete('/api/entries/:id', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Mixx TZ App running on http://localhost:${PORT}`);
-  console.log(`User page: http://localhost:${PORT}`);
-  console.log(`Admin panel: http://localhost:${PORT}/admin`);
+  console.log(`Mixx TZ App running on port ${PORT}`);
 });
+
+module.exports = app;
