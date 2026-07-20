@@ -1,8 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+const fs = require('fs');
+const path = require('path');
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataFile = '/tmp/entries.json';
 
 function getEntries() {
@@ -25,7 +23,7 @@ function saveEntries(entries) {
   }
 }
 
-export default function handler(req, res) {
+module.exports = (req, res) => {
   res.setHeader('Access-Control-Allow-Credentials', 'true');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
@@ -61,4 +59,4 @@ export default function handler(req, res) {
   }
 
   res.status(405).json({ error: 'Method not allowed' });
-}
+};

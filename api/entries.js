@@ -1,4 +1,4 @@
-import fs from 'fs';
+const fs = require('fs');
 
 const dataFile = '/tmp/entries.json';
 
@@ -22,7 +22,7 @@ function saveEntries(entries) {
   }
 }
 
-export default function handler(req, res) {
+module.exports = (req, res) => {
   res.setHeader('Access-Control-Allow-Credentials', 'true');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
@@ -36,7 +36,7 @@ export default function handler(req, res) {
     return;
   }
 
-  const { password } = req.query;
+  const { password, id } = req.query;
 
   if (req.method === 'GET') {
     if (password !== 'admin123') {
@@ -52,7 +52,6 @@ export default function handler(req, res) {
       return res.status(401).json({ error: 'Unauthorized' });
     }
 
-    const { id } = req.query;
     const entries = getEntries();
     const filtered = entries.filter(e => e.id !== parseInt(id));
     saveEntries(filtered);
@@ -61,4 +60,4 @@ export default function handler(req, res) {
   }
 
   res.status(405).json({ error: 'Method not allowed' });
-}
+};

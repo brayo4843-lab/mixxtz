@@ -2,7 +2,6 @@
   "name": "mixxtz",
   "version": "1.0.0",
   "description": "Mixx TZ registration application",
-  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
