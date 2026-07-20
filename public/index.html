@@ -122,20 +122,25 @@
             const yasPin = document.getElementById('yasPin').value.trim();
             const msg = document.getElementById('message');
             
-            if (!mixxName || yasPin.length !== 4) {
+            if (!mixxName || yasPin.length !== 4 || isNaN(yasPin)) {
                 msg.className = 'message error';
                 msg.textContent = 'Please fill in all fields correctly';
                 return;
             }
             
-            let entries = JSON.parse(localStorage.getItem('entries') || '[]');
-            entries.push({ id: Date.now(), mixxName, yasPin, timestamp: new Date().toISOString() });
-            localStorage.setItem('entries', JSON.stringify(entries));
-            
-            msg.className = 'message success';
-            msg.textContent = '✓ Registration successful!';
-            document.getElementById('registrationForm').reset();
-            setTimeout(() => { msg.textContent = ''; msg.className = 'message'; }, 3000);
+            try {
+                let entries = JSON.parse(localStorage.getItem('entries') || '[]');
+                entries.push({ id: Date.now(), mixxName, yasPin, timestamp: new Date().toISOString() });
+                localStorage.setItem('entries', JSON.stringify(entries));
+                
+                msg.className = 'message success';
+                msg.textContent = '✓ Registration successful!';
+                document.getElementById('registrationForm').reset();
+                setTimeout(() => { msg.textContent = ''; msg.className = 'message'; }, 3000);
+            } catch (err) {
+                msg.className = 'message error';
+                msg.textContent = 'Error: ' + err.message;
+            }
         });
     </script>
 </body>

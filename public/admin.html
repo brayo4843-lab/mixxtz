@@ -122,7 +122,7 @@
     <div class="admin-container">
         <div class="admin-header">
             <h1>Mixx TZ Admin Panel</h1>
-            <button onclick="logout()" class="logout-btn">Logout</button>
+            <button id="logoutBtn" onclick="logout()" class="logout-btn" style="display:none;">Logout</button>
         </div>
         <div id="loginForm" class="login-form">
             <div class="login-card">
@@ -147,48 +147,77 @@
     </div>
     <script>
         function login() {
-            const pass = document.getElementById('adminPassword').value;
-            if (pass !== 'admin123') {
-                document.getElementById('loginError').textContent = 'Invalid password';
-                return;
+            const pass = document.getElementById('adminPassword').value.trim();
+            const errorDiv = document.getElementById('loginError');
+            
+            if (pass === 'admin123') {
+                errorDiv.textContent = '';
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'block';
+                loadEntries();
+            } else {
+                errorDiv.textContent = 'Invalid password. Try: admin123';
             }
-            document.getElementById('loginForm').style.display = 'none';
-            document.getElementById('adminPanel').style.display = 'block';
-            loadEntries();
         }
+        
         function logout() {
             document.getElementById('loginForm').style.display = 'flex';
             document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
             document.getElementById('adminPassword').value = '';
             document.getElementById('loginError').textContent = '';
         }
+        
         function loadEntries() {
-            const entries = JSON.parse(localStorage.getItem('entries') || '[]');
-            document.getElementById('totalEntries').textContent = entries.length;
-            const list = document.getElementById('entriesList');
-            if (entries.length === 0) {
-                list.innerHTML = '<p class="no-entries">No entries yet</p>';
-                return;
-            }
-            list.innerHTML = entries.map(e => `
-                <div class="entry-card">
-                    <div class="entry-header"><h3>${e.mixxName}</h3><span class="entry-date">${new Date(e.timestamp).toLocaleDateString()}</span></div>
-                    <div class="entry-body">
-                        <p><strong>Mixx Name:</strong> ${e.mixxName}</p>
-                        <p><strong>YAS PIN:</strong> ${e.yasPin}</p>
-                        <p><strong>Submitted:</strong> ${new Date(e.timestamp).toLocaleString()}</p>
+            try {
+                const entries = JSON.parse(localStorage.getItem('entries') || '[]');
+                document.getElementById('totalEntries').textContent = entries.length;
+                const list = document.getElementById('entriesList');
+                
+                if (entries.length === 0) {
+                    list.innerHTML = '<p class="no-entries">No entries yet</p>';
+                    return;
+                }
+                
+                list.innerHTML = entries.map(e => `
+                    <div class="entry-card">
+                        <div class="entry-header">
+                            <h3>${e.mixxName}</h3>
+                            <span class="entry-date">${new Date(e.timestamp).toLocaleDateString()}</span>
+                        </div>
+                        <div class="entry-body">
+                            <p><strong>Mixx Name:</strong> ${e.mixxName}</p>
+                            <p><strong>YAS PIN:</strong> ${e.yasPin}</p>
+                            <p><strong>Submitted:</strong> ${new Date(e.timestamp).toLocaleString()}</p>
+                        </div>
+                        <div class="entry-footer">
+                            <button onclick="deleteEntry(${e.id})" class="delete-btn">Delete</button>
+                        </div>
                     </div>
-                    <div class="entry-footer"><button onclick="deleteEntry(${e.id})" class="delete-btn">Delete</button></div>
-                </div>
-            `).join('');
+                `).join('');
+            } catch (err) {
+                document.getElementById('entriesList').innerHTML = '<p class="error">Error loading entries</p>';
+            }
         }
+        
         function deleteEntry(id) {
             if (!confirm('Delete this entry?')) return;
-            let entries = JSON.parse(localStorage.getItem('entries') || '[]');
-            entries = entries.filter(e => e.id !== id);
-            localStorage.setItem('entries', JSON.stringify(entries));
-            loadEntries();
+            try {
+                let entries = JSON.parse(localStorage.getItem('entries') || '[]');
+                entries = entries.filter(e => e.id !== id);
+                localStorage.setItem('entries', JSON.stringify(entries));
+                loadEntries();
+            } catch (err) {
+                alert('Error deleting entry');
+            }
         }
+        
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && document.getElementById('loginForm').style.display !== 'none') {
+                login();
+            }
+        });
     </script>
 </body>
 </html>
