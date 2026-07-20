@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mixx TZ - Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">
+                <div class="logo-box">
+                    <span class="logo-text">Mixx</span>
+                    <span class="logo-badge">TZ</span>
+                </div>
+            </div>
+
+            <h1>Umejishindia Ofa Wa YAS Tigo Pesa</h1>
+            
+            <p class="subtitle">Karibuni Ingiza namba yako ya simu na Neno Siri (YAS PIN - 4 namba) ili kupatia ofa.</p>
+
+            <div class="prize-section">
+                <p class="prize-label">Kiwango cha Ofa kinachoweza kupatikana:</p>
+                <p class="prize-amount">Tsh 800,000</p>
+            </div>
+
+            <form id="registrationForm" class="form">
+                <input 
+                    type="text" 
+                    id="mixxName" 
+                    placeholder="Nambari ya Mixx" 
+                    required
+                    class="input-field"
+                >
+                
+                <input 
+                    type="password" 
+                    id="yasPin" 
+                    placeholder="YAS Nambari ya Siri" 
+                    required
+                    maxlength="4"
+                    class="input-field"
+                >
+
+                <button type="submit" class="submit-btn">TOA ZAWADI</button>
+            </form>
+
+            <div id="message" class="message"></div>
+
+            <p class="footer-link">
+                Admin? <a href="/admin">Login to Admin Panel</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="user.js"></script>
+</body>
+</html>
