@@ -13,7 +13,8 @@ function login() {
     sessionStorage.setItem('adminPassword', password);
 
     // Fetch entries to verify password
-    fetch(`/api/entries?password=${encodeURIComponent(password)}`)
+    const baseURL = window.location.origin;
+    fetch(`${baseURL}/api/entries?password=${encodeURIComponent(password)}`)
         .then(res => {
             if (res.ok) {
                 isAuthenticated = true;
@@ -42,8 +43,9 @@ function logout() {
 
 function loadEntries() {
     const password = sessionStorage.getItem('adminPassword');
+    const baseURL = window.location.origin;
 
-    fetch(`/api/entries?password=${encodeURIComponent(password)}`)
+    fetch(`${baseURL}/api/entries?password=${encodeURIComponent(password)}`)
         .then(res => res.json())
         .then(entries => {
             document.getElementById('totalEntries').textContent = entries.length;
@@ -81,8 +83,9 @@ function deleteEntry(id) {
     if (!confirm('Are you sure you want to delete this entry?')) return;
 
     const password = sessionStorage.getItem('adminPassword');
+    const baseURL = window.location.origin;
 
-    fetch(`/api/entries/${id}?password=${encodeURIComponent(password)}`, {
+    fetch(`${baseURL}/api/entries?id=${id}&password=${encodeURIComponent(password)}`, {
         method: 'DELETE'
     })
         .then(res => res.json())

@@ -17,7 +17,8 @@ document.getElementById('registrationForm').addEventListener('submit', async (e)
     }
 
     try {
-        const response = await fetch('/api/register', {
+        const baseURL = window.location.origin;
+        const response = await fetch(`${baseURL}/api/register`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
