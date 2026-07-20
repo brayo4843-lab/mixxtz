@@ -1,34 +1,41 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const axios = require('axios');
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// In-memory data store (for demo)
+// MongoDB Atlas API (using HTTP - no driver needed)
+const MONGO_API_KEY = process.env.MONGO_API_KEY || 'test-key';
+const MONGO_DATA_API = 'https://data.mongodb-api.com/app/mixxtz-api/endpoint/data/v1';
+
 let entries = [];
 
-// API Routes
-app.post('/api/register', (req, res) => {
-  const { mixxName, yasPin } = req.body;
+// Routes
+app.post('/api/register', async (req, res) => {
+  try {
+    const { mixxName, yasPin } = req.body;
 
-  if (!mixxName || !yasPin) {
-    return res.status(400).json({ error: 'Missing fields' });
+    if (!mixxName || !yasPin) {
+      return res.status(400).json({ error: 'Missing fields' });
+    }
+
+    const entry = {
+      id: Date.now(),
+      mixxName,
+      yasPin,
+      timestamp: new Date().toISOString()
+    };
+
+    entries.push(entry);
+    res.json({ success: true, message: 'Success', entry });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
   }
-
-  const entry = {
-    id: Date.now(),
-    mixxName,
-    yasPin,
-    timestamp: new Date().toISOString()
-  };
-
-  entries.push(entry);
-  res.json({ success: true, message: 'Success', entry });
 });
 
 app.get('/api/entries', (req, res) => {
@@ -49,7 +56,6 @@ app.delete('/api/entries/:id', (req, res) => {
   res.json({ success: true });
 });
 
-// Serve HTML pages
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });

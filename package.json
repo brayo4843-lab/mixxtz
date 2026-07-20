@@ -1,11 +1,9 @@
 {
   "name": "mixxtz",
   "version": "1.0.0",
-  "description": "Mixx TZ",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "start": "node index.js"
   },
   "dependencies": {
     "express": "^4.18.2",
